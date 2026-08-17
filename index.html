@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html><head>
+    <title>Classroom Attendance</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head><body>
+    <h2><center>Real-Time Classroom Attendance</center></h2>
+    <canvas id="attendanceChart"></canvas>
+    <script>
+        let labels = [];
+        let attendance = [];
+        let chart = new Chart(
+            document.getElementById("attendanceChart"),{
+                type: "bar",
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: "Attendance",
+                        data: attendance}]},
+                options: {
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }}}});
+        function updateAttendance() {
+            let time = new Date().toLocaleTimeString();
+            let value = Math.floor(Math.random() * 41) + 60;
+            labels.push(time);
+            attendance.push(value);
+            if (labels.length > 8) {
+                labels.shift();
+                attendance.shift();}
+            chart.update();}
+        updateAttendance();
+        setInterval(updateAttendance, 3000);
+    </script></body>
+</html>
